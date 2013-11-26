@@ -63,6 +63,8 @@ selector.select do |monitor|
   when TCPServer
     if monitor.readable?
       # This means our TCPServer has new connections!
+      client = monitor.io.accept_nonblock
+      ...
     end
   end
 end
