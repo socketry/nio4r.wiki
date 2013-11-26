@@ -97,3 +97,37 @@ What should we do now? Probably register it with the selector right? Nope! No se
 
 * **Reading**: If you want to read from the socket, call `#read_nonblock`. Perhaps there's already data waiting in the read buffer! If there is, you'll get some data. At that point you're done!
 * **Writing**: If you want to write to the socket, call `#write_nonblock`. We have a fresh socket here and its buffer is totally empty, so this is pretty much guaranteed to succeed.
+
+Don't register the socket with the selector right off the bat! You should *always* try to do the IO operation you care about first. It will probably work!
+
+## That's It? That seems too simple...
+
+It is! Now here's the tricky part: we use the selector for *error handling*. Specifically, if we do an `#*_nonblock` operation, and it would block, that's an error!
+
+* **Reading**: If the read buffer is *empty*, calling `#read_nonblock` will raise `IO::WaitReadable` (or rather, a subclass of Errno::EAGAIN with IO::WaitReadable mixed in)
+* **Writing**: If the write buffer is *full*, calling `#write_nonblock` will raise `IO::WaitWritable` (or rather, a subclass of Errno::EAGAIN with IO::WaitWritable mixed in)
+
+Now we need to use the selector! We have a socket that's stuck in some state where we can't make any progress until that state changes. The selector will tell us when it's ready:
+
+```ruby
+read_complete = proc { |data| puts "Got data! #{data}" }
+
+begin
+  data = socket.read_nonblock(16384)
+  read_complete.call(data)
+rescue IO::WaitReadable
+  monitor = selector.register(socket, :r)
+  monitor.value = proc do
+    data = socket.read_nonblock(16384)
+    read_complete.call(data)
+  end
+end
+```
+
+Now the next time the selector comes around, we need to call the proc on the monitor to have it fire the `read_complete` proc:
+
+```
+selector.select do |monitor|
+  monitor.value.call
+end
+```
