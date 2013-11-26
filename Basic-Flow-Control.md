@@ -27,7 +27,7 @@ server = TCPServer.new('localhost', 1234)
 selector.register(server, :r)
 ```
 
-## Registering Clients
+### Registering Clients
 
 We want to wait on outgoing connections to be in the `:w` state. Until the connection has succeeded, it isn't writable. After it's succeeded it's writable! Make sense?
 
@@ -41,4 +41,6 @@ rescue Errno::EINPROGRESS
   # Ruby's a-tryin' to connect us, we swear!
   selector.register(socket, :w)
 end
+
+# If we didn't get an exception, we're already connected. Yay!
 ```
