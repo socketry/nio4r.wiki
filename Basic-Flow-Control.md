@@ -1,6 +1,6 @@
 nio4r is a low-level library which is somewhat difficult to understand. This page will hopefully guide you through the basics of what to do when. This tutorial will assume we're using TCP but the basic principles can apply to any type of socket.
 
-# Make a "Reactor" Loop
+## Make a "Reactor" Loop
 
 Nobody's forcing you to make an event loop, but that's generally how people use a nio4r-like API. We might start with something like this:
 
@@ -13,5 +13,32 @@ selector = NIO::Selector.new
 loop do
   # Wait for stuff to happen
   ...
+end
+```
+
+### Registering Servers
+
+After we've made a server (e.g. `TCPServer`) we want to register it with the selector so we know it has a new connection available, after which we want to call `#accept`
+
+We will always want to wait for servers in the `:r` state. This means we've gotten a new connection:
+
+```
+server = TCPServer.new('localhost', 1234)
+selector.register(server, :r)
+```
+
+## Registering Clients
+
+We want to wait on outgoing connections to be in the `:w` state. Until the connection has succeeded, it isn't writable. After it's succeeded it's writable! Make sense?
+
+Since we're doing this inside an event loop, we want to make sure we do a nonblocking connect. Problem: Ruby doesn't provide `TCPSocket.connect_nonblock` so we'll have to use the Socket class instead:
+
+```ruby
+socket = Socket.new(Socket::AF_INET, Socket::SOCK_STREAM, 0)
+begin
+  socket.connect_nonblock Socket.sockaddr_in(remote_port, @addr.to_s)
+rescue Errno::EINPROGRESS
+  # Ruby's a-tryin' to connect us, we swear!
+  selector.register(socket, :w)
 end
 ```
