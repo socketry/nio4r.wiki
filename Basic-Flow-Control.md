@@ -22,7 +22,7 @@ After we've made a server (e.g. `TCPServer`) we want to register it with the sel
 
 We will always want to wait for servers in the `:r` state. This means we've gotten a new connection:
 
-```
+```ruby
 server = TCPServer.new('localhost', 1234)
 selector.register(server, :r)
 ```
