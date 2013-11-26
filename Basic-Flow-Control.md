@@ -88,3 +88,12 @@ selector.select do |monitor|
   end
 end
 ```
+
+## Now What?
+
+At this point we either have a `TCPSocket` we accepted via `TCPServer#accept` or a `Socket` we've successfully connected to a remote server via `Socket#connect_nonblock`.
+
+What should we do now? Probably register it with the selector right? Nope! No selector required at this point! Instead here's what you do:
+
+* **Reading**: If you want to read from the socket, call `#read_nonblock`. Perhaps there's already data waiting in the read buffer! If there is, you'll get some data. At that point you're done!
+* **Writing**: If you want to write to the socket, call `#write_nonblock`. We have a fresh socket here and its buffer is totally empty, so this is pretty much guaranteed to succeed.
