@@ -38,7 +38,7 @@ Since we're doing this inside an event loop, we want to make sure we do a nonblo
 ```ruby
 socket = Socket.new(Socket::AF_INET, Socket::SOCK_STREAM, 0)
 begin
-  socket.connect_nonblock Socket.sockaddr_in(remote_port, @addr.to_s)
+  socket.connect_nonblock Socket.sockaddr_in(remote_port, remote_addr)
 rescue Errno::EINPROGRESS
   # Ruby's a-tryin' to connect us, we swear!
   selector.register(socket, :w)
@@ -65,6 +65,25 @@ selector.select do |monitor|
       # This means our TCPServer has new connections!
       client = monitor.io.accept_nonblock
       ...
+    end
+  end
+end
+```
+
+### Clients Completing Connections
+
+When a `Socket` object we previously called `#connect_nonblock` on selects as `#writable?` it means something has happened, either we connected successfully or an error occurred. To get the result, we have to call `#connect_nonblock` again:
+
+```ruby
+selector.select do |monitor|
+  case monitor.io
+  when Socket
+    if monitor.readable?
+      begin
+        socket.connect_nonblock Socket.sockaddr_in(remote_port, remote_addr)
+      rescue Errno::EISCONN
+        # SUCCESS! Since Ruby is crazy we discover we're successful via an exception
+      end
     end
   end
 end
