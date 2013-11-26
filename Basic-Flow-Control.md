@@ -12,7 +12,9 @@ selector = NIO::Selector.new
 
 loop do
   # Wait for stuff to happen
-  ...
+  selector.select do |monitor|
+    ...
+  end
 end
 ```
 
@@ -43,4 +45,25 @@ rescue Errno::EINPROGRESS
 end
 
 # If we didn't get an exception, we're already connected. Yay!
+```
+
+## Run the Loop
+
+Now that we've wired up a selector and are inside the event loop, we'll start getting some events when we call `#select` on the selector. For now we're just getting started so the only sockets we'll have registered to the server are either **servers** waiting for connections or **connecting sockets** that are waiting to be connected to a remote host.
+
+Here's how we handle each of those cases:
+
+### Servers Accepting Connections
+
+When a `TCPServer` or other server object selects as `#readable?`, it means it has a new connection i.e.:
+
+```ruby
+selector.select do |monitor|
+  case monitor.io
+  when TCPServer
+    if monitor.readable?
+      # This means our TCPServer has new connections!
+    end
+  end
+end
 ```
