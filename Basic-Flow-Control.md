@@ -78,7 +78,7 @@ When a `Socket` object we previously called `#connect_nonblock` on selects as `#
 selector.select do |monitor|
   case monitor.io
   when Socket
-    if monitor.readable?
+    if monitor.writable?
       begin
         socket.connect_nonblock Socket.sockaddr_in(remote_port, remote_addr)
       rescue Errno::EISCONN
