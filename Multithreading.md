@@ -1,4 +1,4 @@
-nio4r provides internal locking to ensure that it's safe to use from multiple concurrent threads. Only one thread can select on a NIO::Selector at a given time, and while a thread is selecting other threads are blocked from registering or deregistering IO objects. Once a pending select has completed, requests to register/unregister IO objects will be processed.
+nio4r provides internal locking to ensure that it's safe to use from multiple concurrent threads. Only one thread can select on a `NIO::Selector` at a given time, and while a thread is selecting other threads are blocked from registering or deregistering IO objects. Once a pending select has completed, requests to register/unregister `IO` objects will be processed.
 
 ## Wakeup support
 
