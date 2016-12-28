@@ -1,6 +1,6 @@
 ## Usage
 
-* [[Getting Started]]: How to actually use nio4r!
+* [[Getting Started]]: Introduction to nio4r's components
 
 ## Other Resources
 
