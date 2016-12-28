@@ -1,6 +1,7 @@
 ## Usage
 
 * [[Getting Started]]: Introduction to nio4r's components
+* [[Selectors]]: monitor multiple IO objects for readiness events
 
 ## Other Resources
 
