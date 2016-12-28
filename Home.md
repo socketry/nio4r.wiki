@@ -1,8 +1,9 @@
 ## Usage
 
 * [[Getting Started]]: Introduction to nio4r's components
-* [[Selectors]]: monitor multiple IO objects for readiness events
-* [[Monitors]]: control interests and inspect readiness for specific IO objects
+* [[Selectors]]: monitor multiple `IO` objects for readiness events
+* [[Monitors]]: control interests and inspect readiness for specific `IO` objects
+* [[Byte Buffers]]: fixed-size native buffers for high-performance I/O
 
 ## Other Resources
 
