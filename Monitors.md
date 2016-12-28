@@ -4,10 +4,10 @@ The `NIO::Monitor` class monitors a specific IO object and lets you introspect o
 
 The following methods are available for controlling and inspecting interests:
 
-- ***#interests***: what this monitor is interested in (:r, :w, or :rw)
-- ***#interests=***: change the current interests for a monitor (to :r, :w, or :rw)
-- ***#readiness***: what I/O operations the monitored object is ready for
-- ***#readable?***: was the IO readable last time it was selected?
-- ***#writable?***: was the IO writable last time it was selected?
+- `#interests`: what this monitor is interested in (`:r`, `:w`, or `:rw`)
+- `#interests=`: change the current interests for a monitor (to `:r`, `:w`, or `:rw`)
+- `#readiness`: what I/O operations the monitored object is ready for
+- `#readable?`: was the IO readable last time it was selected?
+- `#writable?`: was the IO writable last time it was selected?
 
-Monitors also support a ***#value*** and ***#value=*** method for storing a handle to an arbitrary object of your choice (e.g. a proc with a callback to fire on a given event)
+Monitors also support a `#value` and `#value=` accessor for storing a handle to an arbitrary object of your choice (e.g. a proc with a callback to fire on a given event)
