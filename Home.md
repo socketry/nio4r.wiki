@@ -4,6 +4,7 @@
 * [[Selectors]]: monitor multiple `IO` objects for readiness events
 * [[Monitors]]: control interests and inspect readiness for specific `IO` objects
 * [[Byte Buffers]]: fixed-size native buffers for high-performance I/O
+* [[Thread Safety]]: description of nio4r's locking scheme and thread safety properties
 
 ## Other Resources
 
