@@ -1,4 +1,4 @@
-The `NIO::Monitor` class monitors a specific IO object and lets you introspect on why that object was selected. Monitors are returned by [Selectors] whenever you `#register` an `IO` object or whenever they `#select` as ready for a particular interests.
+The `NIO::Monitor` class monitors a specific IO object and lets you introspect on why that object was selected. Monitors are returned by [[Selectors]] whenever you `#register` an `IO` object or whenever they `#select` as ready for a particular interests.
 
 `NIO::Monitors` are thread safe *only* if you are holding the selector lock (i.e. if you're in a block passed to #select). Don't share them between multiple threads unless only one thread at a time is calling `#select`.
 
