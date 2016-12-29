@@ -14,6 +14,6 @@ The following methods are available for manipulating and inspecting interests:
 
 Monitors also support a `#value` and `#value=` accessor for storing a handle to an arbitrary object of your choice (e.g. a proc with a callback to fire on a given event)
 
-### See Also
+## See Also
 
 * [NIO::Monitor YARD Documentation](http://www.rubydoc.info/gems/nio4r/NIO/Monitor)
