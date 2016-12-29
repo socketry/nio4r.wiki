@@ -73,3 +73,7 @@ is returned as a `Fixnum`:
 Got some data: Hi there!
  => 1
 ```
+
+## See Also
+
+* [NIO::Selector YARD Documentation](http://www.rubydoc.info/gems/nio4r/NIO/Selector)
