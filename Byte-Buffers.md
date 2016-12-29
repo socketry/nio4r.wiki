@@ -107,4 +107,6 @@ To perform I/O operations using the buffer, use the `#read_from` and `#write_to`
 
 The `#clear` method, used in the above example, returns a buffer to its original state.
 
-http://www.rubydoc.info/gems/nio4r/NIO/ByteBuffer
+## See Also
+
+* [NIO::ByteBuffer YARD Documentation](http://www.rubydoc.info/gems/nio4r/NIO/ByteBuffer)
