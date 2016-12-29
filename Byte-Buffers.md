@@ -1,4 +1,4 @@
-*NOTE: This feature was added in nio4r 2.0 as a Google Summer of Code project
+*NOTE: This feature was added in nio4r 2.0 thanks to a Google Summer of Code project
 by Upekshe Jayasekera*
 
 The `NIO::ByteBuffer` class represents a fixed-sized native buffer, and is modeled after the corresponding Java NIO class. The closest Ruby equivalent is a `StringIO`. However, unlike Ruby's `String` and `StringIO` types there are hidden performance gotchas involving string encodings or pathological usage patterns to worry about. Instead, byte buffers provide the most efficient means of performing I/O operations on in-memory data.
