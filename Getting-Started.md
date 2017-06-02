@@ -47,7 +47,7 @@ end
 # If we didn't get an exception, we're already connected. Yay!
 ```
 
-## Run the Loop
+## Running the Loop
 
 Now that we've wired up a selector and are inside the event loop, we'll start getting some events when we call `#select` on the selector. For now we're just getting started so the only sockets we'll have registered to the server are either **servers** waiting for connections or **connecting sockets** that are waiting to be connected to a remote host.
 
