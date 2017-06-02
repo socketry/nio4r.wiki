@@ -100,9 +100,9 @@ What should we do now? Probably register it with the selector right? Nope! No se
 
 Don't register the socket with the selector right off the bat! You should *always* try to do the IO operation you care about first. It will probably work!
 
-## That's It? That seems too simple...
+## Wiring it all up
 
-It is! Now here's the tricky part: we use the selector for *error handling*. Specifically, if we do an `#*_nonblock` operation, and it would block, that's an error!
+Now here's the tricky part: we use the selector for *error handling*. Specifically, if we do an `#*_nonblock` operation, and it would block, that's an error!
 
 * **Reading**: If the read buffer is *empty*, calling `#read_nonblock` will raise `IO::WaitReadable` (or rather, a subclass of Errno::EAGAIN with IO::WaitReadable mixed in)
 * **Writing**: If the write buffer is *full*, calling `#write_nonblock` will raise `IO::WaitWritable` (or rather, a subclass of Errno::EAGAIN with IO::WaitWritable mixed in)
@@ -131,3 +131,7 @@ selector.select do |monitor|
   monitor.value.call
 end
 ```
+
+## See also
+
+* [A gentle introduction to nio4r](https://tonyarcieri.com/a-gentle-introduction-to-nio4r)
