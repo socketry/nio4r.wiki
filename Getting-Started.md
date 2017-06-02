@@ -89,7 +89,7 @@ selector.select do |monitor|
 end
 ```
 
-## Now What?
+## Performing I/O Operations
 
 At this point we either have a `TCPSocket` we accepted via `TCPServer#accept` or a `Socket` we've successfully connected to a remote server via `Socket#connect_nonblock`.
 
@@ -100,7 +100,7 @@ What should we do now? Probably register it with the selector right? Nope! No se
 
 Don't register the socket with the selector right off the bat! You should *always* try to do the IO operation you care about first. It will probably work!
 
-## Wiring it all up
+## Using the Selector
 
 Now here's the tricky part: we use the selector for *error handling*. Specifically, if we do an `#*_nonblock` operation, and it would block, that's an error!
 
