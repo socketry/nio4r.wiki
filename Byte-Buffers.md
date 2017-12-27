@@ -107,6 +107,36 @@ To perform I/O operations using the buffer, use the `#read_from` and `#write_to`
 
 The `#clear` method, used in the above example, returns a buffer to its original state.
 
+## Putting it all together
+
+The following shows the basic flow you should use when processing incoming network data using an `NIO::ByteBuffer` and how all the methods relate to each other:
+
+```
+$ pry -rnio
+[1] pry(main)> buf = NIO::ByteBuffer.new(64)
+=> #<NIO::ByteBuffer:0x007f9f49055038 @position=0 @limit=64 @capacity=64>
+[2] pry(main)> buf << "GET /" # simulated client write to process
+=> #<NIO::ByteBuffer:0x007f9f49055038 @position=5 @limit=64 @capacity=64>
+[3] pry(main)> buf.flip # begin processing write by flipping
+=> #<NIO::ByteBuffer:0x007f9f49055038 @position=0 @limit=5 @capacity=64>
+[4] pry(main)> buf.get(1) # read first byte
+=> "G"
+[5] pry(main)> buf.get(1) # keep reading until space
+=> "E"
+[6] pry(main)> buf.get(1) # keep reading until space
+=> "T"
+[7] pry(main)> buf.get(1) # keep reading until space
+=> " "
+[8] pry(main)> buf.compact # found space, so compact
+=> #<NIO::ByteBuffer:0x007f9f49055038 @position=1 @limit=64 @capacity=64>
+[9] pry(main)> buf << "foobar HTTP/1.0" # simulate client sending more data
+=> #<NIO::ByteBuffer:0x007f9f49055038 @position=16 @limit=64 @capacity=64>
+[10] pry(main)> buf.flip # begin processing by flipping
+=> #<NIO::ByteBuffer:0x007f9f49055038 @position=0 @limit=16 @capacity=64>
+[11] pry(main)> buf.get # ok, so what have we got?
+=> "/foobar HTTP/1.0"
+```
+
 ## See Also
 
 * [NIO::ByteBuffer YARD Documentation](http://www.rubydoc.info/gems/nio4r/NIO/ByteBuffer)
